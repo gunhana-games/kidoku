@@ -342,8 +342,10 @@
     <!-- 結果のトーク一覧（そのまま画像として保存・シェアできる） -->
     <img class="res-img" id="resImg" alt="結果のトーク一覧">
     <div class="title-buttons">
-      <button class="btn btn-main" id="imgBtn">画像でシェア</button>
-      <button class="btn btn-x" id="shareBtn">結果をXでシェア</button>
+      <button class="btn btn-x" id="shareBtn">画像付きでシェア</button>
+      <button class="btn btn-main" id="imgBtn">画像を保存</button>
+      <button class="btn btn-sub" id="copyBtn">画像をコピー</button>
+      <div class="daily-note" id="shareNote"></div>
       <button class="btn btn-sub" id="retryBtn">もう一回</button>
       <button class="btn btn-sub" id="toTitleBtn">タイトルへ</button>
     </div>
@@ -893,7 +895,7 @@ function showResult(res) {
   $("resImg").src = canvas.toDataURL("image/png");
   resultBlob = null;
   canvas.toBlob(b => { resultBlob = b; }, "image/png");
-  $("imgBtn").textContent = canShareImage() ? "画像でシェア" : "画像を保存";
+  $("shareNote").textContent = "";
 }
 
 /* 結果画像：スマホのトーク一覧のような1枚の絵（1080×1350）
@@ -986,10 +988,12 @@ function canShareImage() {
   } catch (e) { return false; }
 }
 // スマホ：共有メニューから画像つきで X などに送れる。パソコン：画像を保存する
+const isTouch = () => window.matchMedia("(pointer: coarse)").matches;
+// 画像を保存：スマホは共有メニュー（「画像を保存」などを選べる）、パソコンはファイル保存
 async function shareImage() {
   const file = imageFile();
-  if (file && canShareImage()) {
-    try { await navigator.share({ files: [file], text: `${shareText}\n${gameUrl()}` }); return; }
+  if (file && isTouch() && canShareImage()) {
+    try { await navigator.share({ files: [file] }); return; }
     catch (e) { if (e.name === "AbortError") return; }
   }
   const a = document.createElement("a");
@@ -997,10 +1001,28 @@ async function shareImage() {
   document.body.appendChild(a); a.click(); a.remove();
 }
 
-function share() {
+async function copyImage() {
+  try {
+    await navigator.clipboard.write([new ClipboardItem({ "image/png": resultBlob })]);
+    return true;
+  } catch (e) { return false; }
+}
+$("copyBtn").onclick = async () => {
+  $("shareNote").textContent = (await copyImage()) ? "画像をコピーしました。貼り付けると使えます。" : "コピーできませんでした。「画像を保存」を使ってください。";
+};
+// 画像付きでシェア：スマホは共有メニュー（Xを選ぶと画像つき）。それ以外は画像をコピーしてXの投稿画面を開く
+async function share() {
   const url = location.protocol.startsWith("http") ? gameUrl() : "";
+  const file = imageFile();
+  if (file && isTouch() && canShareImage()) {
+    try { await navigator.share({ files: [file], text: `${shareText}\n${gameUrl()}` }); return; }
+    catch (e) { if (e.name === "AbortError") return; }
+  }
+  const w = window.open("", "_blank");
+  const copied = resultBlob ? await copyImage() : false;
   const intent = "https://x.com/intent/tweet?text=" + encodeURIComponent(shareText) + (url ? "&url=" + encodeURIComponent(url) : "");
-  window.open(intent, "_blank", "noopener");
+  if (w) { w.opener = null; w.location.href = intent; } else location.href = intent;
+  $("shareNote").textContent = copied ? "画像をコピーしました。Xの投稿欄に貼り付けると画像も付けられます。" : "画像も付けるときは「画像を保存」で保存して、Xの投稿に付けてください。";
 }
 
 /* ---- 紙吹雪 ---- */
