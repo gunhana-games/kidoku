@@ -270,6 +270,13 @@
     box-shadow: 0 6px 20px rgba(0,0,0,.15); background: #fff;
   }
   .daily-note { font-size: 12px; color: var(--sub); margin-top: 2px; }
+  .author-x { margin-top: 14px; font-size: 13px; font-weight: 700; color: var(--sub); text-decoration: none; padding: 8px 16px; border: 1px solid #c9d0db; border-radius: 999px; }
+  #shareModal { position: fixed; inset: 0; z-index: 100; background: rgba(20,24,32,.8); display: flex; align-items: center; justify-content: center; padding: 16px; }
+  #shareModal[hidden] { display: none; }
+  #sharePanel { width: 100%; max-width: 360px; max-height: 100%; overflow-y: auto; background: #fff; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  #sharePanel img { width: 100%; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+  .share-links { display: flex; gap: 28px; }
+  .share-links button { background: none; border: none; border-bottom: 2px solid var(--text); font: inherit; font-weight: 700; font-size: 16px; color: var(--text); padding: 2px; cursor: pointer; }
 
   /* 紙吹雪 */
   .confetti { position: absolute; top: -10px; width: 8px; height: 14px; z-index: 30; pointer-events: none; animation: fall linear forwards; }
@@ -342,14 +349,26 @@
     <!-- 結果のトーク一覧（そのまま画像として保存・シェアできる） -->
     <img class="res-img" id="resImg" alt="結果のトーク一覧">
     <div class="title-buttons">
-      <button class="btn btn-x" id="shareBtn">画像付きでシェア</button>
-      <button class="btn btn-main" id="imgBtn">画像を保存</button>
-      <button class="btn btn-sub" id="copyBtn">画像をコピー</button>
-      <div class="daily-note" id="shareNote"></div>
+      <button class="btn btn-main" id="openShareBtn">結果をシェア</button>
       <button class="btn btn-sub" id="retryBtn">もう一回</button>
       <button class="btn btn-sub" id="toTitleBtn">タイトルへ</button>
     </div>
+    <a class="author-x" href="https://x.com/gunhana_games" target="_blank" rel="noopener">作者のX　@gunhana_games</a>
   </section>
+</div>
+
+<!-- 共有の専用画面 -->
+<div id="shareModal" hidden>
+  <div id="sharePanel">
+    <img id="shareImg" alt="結果のトーク一覧">
+    <div class="share-links">
+      <button id="imgBtn">画像を保存</button>
+      <button id="copyBtn">画像をコピー</button>
+    </div>
+    <button class="btn btn-x" id="shareBtn">Xで画像付きシェア</button>
+    <div class="daily-note" id="shareNote"></div>
+    <button class="btn btn-sub" id="closeShareBtn">閉じる</button>
+  </div>
 </div>
 
 <script src="scenes.js?v=3"></script>
@@ -1055,6 +1074,8 @@ $("whyBtn").onclick = () => {
 $("retryBtn").onclick = () => startGame("free");
 $("shareBtn").onclick = share;
 $("imgBtn").onclick = shareImage;
+$("openShareBtn").onclick = () => { $("shareImg").src = $("resImg").src; $("shareNote").textContent = ""; $("shareModal").hidden = false; };
+$("closeShareBtn").onclick = () => { $("shareModal").hidden = true; };
 $("toTitleBtn").onclick = () => { refreshTitle(); show("title"); };
 refreshTitle();
 </script>
