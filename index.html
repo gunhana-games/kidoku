@@ -9,12 +9,12 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="既読から何分？">
 <meta property="og:description" content="返信のちょうどいいタイミング、あなたはわかる？ ブラウザで今すぐ遊べる無料ゲーム。">
-<meta property="og:url" content="https://gunhana-games.github.io/kidoku/">
-<meta property="og:image" content="https://gunhana-games.github.io/kidoku/ogp.png">
+<meta property="og:url" content="https://gunhana.com/kidoku/">
+<meta property="og:image" content="https://gunhana.com/kidoku/ogp.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="既読から何分？">
 <meta name="twitter:description" content="返信のちょうどいいタイミング、あなたはわかる？">
-<meta name="twitter:image" content="https://gunhana-games.github.io/kidoku/ogp.png">
+<meta name="twitter:image" content="https://gunhana.com/kidoku/ogp.png">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <meta name="theme-color" content="#2b3445">
@@ -885,7 +885,7 @@ function next() {
 let shareText = "", resultBlob = null;
 const gameUrl = () => location.protocol.startsWith("http")
   ? location.origin + location.pathname.replace(/index\.html$/, "")
-  : "https://gunhana-games.github.io/kidoku/";
+  : "https://gunhana.com/kidoku/";
 
 function showResult(res) {
   const total = res.reduce((a, r) => a + r.score, 0);
