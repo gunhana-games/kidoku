@@ -271,6 +271,10 @@
   }
   .daily-note { font-size: 12px; color: var(--sub); margin-top: 2px; }
   .author-x { margin-top: 14px; font-size: 13px; font-weight: 700; color: var(--sub); text-decoration: none; padding: 8px 16px; border: 1px solid #c9d0db; border-radius: 999px; }
+  /* ほかのゲーム（入口サイト）と作者のXへの小さなリンク */
+  .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
+  .links .author-x { margin-top: 0; }
+  .more-games { font-size: 13px; font-weight: 700; color: #c8304f; text-decoration: none; padding: 8px 16px; border: 2px solid var(--accent); border-radius: 999px; background: #fff; }
   #shareModal { position: fixed; inset: 0; z-index: 100; background: rgba(20,24,32,.8); display: flex; align-items: center; justify-content: center; padding: 16px; }
   #shareModal[hidden] { display: none; }
   #sharePanel { width: 100%; max-width: 360px; max-height: 100%; overflow-y: auto; background: #fff; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
@@ -296,6 +300,7 @@
       <button class="btn btn-sub" id="startBtn">フリープレイ</button>
       <p class="daily-note" id="dailyNote">今日の5問は1日1回。みんな同じ問題です。</p>
     </div>
+    <div class="links"><a class="more-games" href="https://gunhana.com/">ほかのゲームも遊ぶ</a></div>
   </section>
 
   <!-- ゲーム -->
@@ -353,7 +358,10 @@
       <button class="btn btn-sub" id="retryBtn">もう一回</button>
       <button class="btn btn-sub" id="toTitleBtn">タイトルへ</button>
     </div>
-    <a class="author-x" href="https://x.com/gunhana_games" target="_blank" rel="noopener">作者のX　@gunhana_games</a>
+    <div class="links">
+      <a class="more-games" href="https://gunhana.com/">ほかのゲームも遊ぶ</a>
+      <a class="author-x" href="https://x.com/gunhana_games" target="_blank" rel="noopener">作者のX</a>
+    </div>
   </section>
 </div>
 
