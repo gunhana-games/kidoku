@@ -380,7 +380,7 @@
 </div>
 
 <script src="scenes.js?v=3"></script>
-<script src="daily.js?v=3"></script>
+<script src="daily.js?v=4"></script>
 <!-- ファイルを直したら ?v= の数字を1つ増やすと、古いものが残らない。開発用の一覧は、手元で必要なときだけ dev.js を読み込む行を足す -->
 <script>
 /* 場面のデータは scenes.js にあります */
@@ -455,7 +455,21 @@ function loadDaily() {
 function saveDaily(data) {
   try { localStorage.setItem(DAILY_KEY, JSON.stringify(data)); } catch (e) { /* 保存できなくても遊べる */ }
 }
+// 新作が全部出終わったか（最後の新作の日を過ぎたか）
+function dailyFinished() {
+  const all = dailyEntries();
+  return all.length > 0 && todayKey() > all[all.length - 1].date;
+}
 function refreshTitle() {
+  // 新作が終わったら「今日の5問」をやめて、フリープレイ（毎回ちがう5問）だけにする
+  const over = dailyFinished();
+  $("dailyBtn").style.display = over ? "none" : "";
+  $("startBtn").classList.toggle("btn-main", over);
+  $("startBtn").classList.toggle("btn-sub", !over);
+  if (over) {
+    $("dailyNote").textContent = "新作は以上です。これからはフリープレイで、毎回ちがう5問が遊べます。";
+    return;
+  }
   const done = loadDaily();
   $("dailyBtn").textContent = done ? `今日の結果を見る（${todayLabel()}）` : `今日の5問（${todayLabel()}）`;
   $("dailyNote").textContent = done
