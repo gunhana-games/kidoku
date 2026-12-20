@@ -31,6 +31,18 @@
     --gold: #ffc83d;
     --ok: #2fb35a;
     --ng: #e5484d;
+    /* トーク画面の細かい色（着せかえで切りかえる） */
+    --their-ink: #1d1d1f;
+    --their-sub: #5c6575;
+    --mine-ink: #1d1d1f;
+    --meta: #33415a;
+    --note: rgba(0,0,0,.28);
+    --panel: #ffffff;
+    --panel-ink: #1d1d1f;
+    --panel-sub: #5c6575;
+    --draft: #f1f3f6;
+    --unsent: rgba(255,255,255,.55);
+    --unsent-ink: #5c6575;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; }
@@ -68,6 +80,9 @@
     padding: 32px 24px; gap: 18px; text-align: center;
     background: linear-gradient(180deg, #fff6f8 0%, #ffe3ea 100%);
   }
+  /* 最初の画面も、低い画面では中でスクロールできるようにする */
+  #title { min-height: 0; overflow-y: auto; justify-content: safe center; }
+  #title > * { flex-shrink: 0; }
   .logo-bubble {
     background: var(--mine); border-radius: 22px; padding: 14px 22px;
     font-size: 15px; position: relative; color: #1d3b1c; font-weight: 700;
@@ -82,7 +97,7 @@
   .title-buttons { width: 100%; max-width: 300px; display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
 
   /* ===== トーク画面 ===== */
-  #game { flex: 1; display: none; flex-direction: column; min-height: 100%; position: relative; }
+  #game { flex: 1; display: none; flex-direction: column; min-height: 100%; position: relative; background: var(--phone); }
   .status {
     background: var(--header); color: #fff; font-size: 12px;
     display: flex; justify-content: space-between; padding: 6px 14px;
@@ -138,11 +153,11 @@
     max-width: 75%; padding: 10px 14px; border-radius: 18px; font-size: 15px; line-height: 1.5;
     word-break: break-word;
   }
-  .their .bubble { background: var(--their); border-top-left-radius: 4px; }
-  .mine .bubble { background: var(--mine); border-top-right-radius: 4px; }
-  .meta { font-size: 10px; color: #33415a; line-height: 1.3; text-align: right; white-space: nowrap; }
+  .their .bubble { background: var(--their); color: var(--their-ink); border-top-left-radius: 4px; }
+  .mine .bubble { background: var(--mine); color: var(--mine-ink); border-top-right-radius: 4px; }
+  .meta { font-size: 10px; color: var(--meta); line-height: 1.3; text-align: right; white-space: nowrap; }
   .their .meta { text-align: left; }
-  .sender { font-size: 11px; color: #33415a; margin: 0 0 3px 4px; }
+  .sender { font-size: 11px; color: var(--meta); margin: 0 0 3px 4px; }
   /* 届いた写真（絵文字で表現） */
   .bubble:has(.photo) { padding: 0; background: transparent !important; }
   .photo {
@@ -153,7 +168,7 @@
   .row > div:not(.meta) { max-width: 75%; }
   .row .bubble { max-width: 100%; display: inline-block; }
   .note .bubble {
-    background: rgba(0,0,0,.28); color: #fff; font-size: 13px; border-radius: 999px; padding: 6px 14px; max-width: 90%;
+    background: var(--note); color: #fff; font-size: 13px; border-radius: 999px; padding: 6px 14px; max-width: 90%;
     text-align: center;
   }
   .typing span {
@@ -167,16 +182,16 @@
 
   /* ===== タイマーと操作 ===== */
   .panel {
-    background: #fff; padding: 14px 16px calc(16px + env(safe-area-inset-bottom));
+    background: var(--panel); color: var(--panel-ink); padding: 14px 16px calc(16px + env(safe-area-inset-bottom));
     border-top-left-radius: 20px; border-top-right-radius: 20px;
     display: flex; flex-direction: column; gap: 12px;
     box-shadow: 0 -4px 16px rgba(0,0,0,.12);
   }
-  .timer-label { text-align: center; color: var(--sub); font-size: 13px; }
+  .timer-label { text-align: center; color: var(--panel-sub); font-size: 13px; }
   /* 送る予定の文章（入力欄に打ち終わっている状態） */
   .draft {
-    flex: 1; min-width: 0; background: #f1f3f6; border-radius: 22px;
-    padding: 12px 16px; font-size: 15px; line-height: 1.45; color: var(--text);
+    flex: 1; min-width: 0; background: var(--draft); border-radius: 22px;
+    padding: 12px 16px; font-size: 15px; line-height: 1.45; color: var(--panel-ink);
     display: flex; align-items: center; word-break: break-word;
   }
   .draft::after { content: "|"; color: var(--accent); margin-left: 2px; animation: blink 1s infinite; }
@@ -188,7 +203,7 @@
   .music b { font-size: 14px; }
   .music-bar { height: 6px; background: #e3e7ee; border-radius: 3px; overflow: hidden; }
   .music-bar i { display: block; height: 100%; width: 0; background: var(--accent); }
-  #musicTime { font-size: 11px; color: var(--sub); font-variant-numeric: tabular-nums; }
+  #musicTime { font-size: 11px; color: var(--their-sub); font-variant-numeric: tabular-nums; }
   /* 文字の入った写真（チラシ・ホワイトボード） */
   .photo.photo-text {
     font-size: 15px; font-weight: 800; line-height: 1.5; text-align: center;
@@ -202,7 +217,7 @@
   .bubble:has(.stamp) { background: transparent !important; padding: 0; }
   .stamp { font-size: 64px; line-height: 1; }
   /* 送信取り消し */
-  .bubble.unsent { background: rgba(255,255,255,.55) !important; color: var(--sub); font-size: 13px; font-style: italic; }
+  .bubble.unsent { background: var(--unsent) !important; color: var(--unsent-ink); font-size: 13px; font-style: italic; }
   .timer {
     text-align: center; font-size: 40px; font-weight: 800; font-variant-numeric: tabular-nums;
     line-height: 1.1; min-height: 44px;
@@ -212,14 +227,14 @@
   .actions { display: flex; gap: 10px; }
   .actions .btn { font-size: 17px; }
   .actions .btn-sub { flex: 0 0 38%; font-size: 14px; }
-  .answer { display: none; text-align: center; font-size: 14px; color: var(--sub); line-height: 1.7; }
+  .answer { display: none; text-align: center; font-size: 14px; color: var(--panel-sub); line-height: 1.7; }
   .explain {
-    display: none; background: #f3f6fb; border-radius: 12px; padding: 12px 14px;
-    font-size: 14px; line-height: 1.75; color: var(--text); animation: pop .2s ease-out;
+    display: none; background: var(--draft); border-radius: 12px; padding: 12px 14px;
+    font-size: 14px; line-height: 1.75; color: var(--panel-ink); animation: pop .2s ease-out;
     max-height: 30vh; overflow-y: auto;
   }
   .explain b { color: var(--accent); }
-  .answer b { color: var(--text); }
+  .answer b { color: var(--panel-ink); }
 
   /* ===== 判定スタンプ ===== */
   .judge {
@@ -251,6 +266,82 @@
   }
   .curtain .r { font-size: 14px; letter-spacing: .3em; opacity: .7; }
   .curtain .r.new { opacity: 1; color: var(--gold); font-weight: 800; letter-spacing: .15em; }
+
+  /* ===== トーク画面の着せかえ（月額メンバーのおまけ。色の組を切りかえるだけ） ===== */
+  #game[data-skin="night"] {
+    --phone: #141a2e; --header: #0b1020; --their: #2a3552; --their-ink: #eef1f8; --their-sub: #aeb8cf;
+    --mine: #5b6fe6; --mine-ink: #ffffff; --meta: #93a0bd; --note: rgba(255,255,255,.16);
+    --panel: #1c2338; --panel-ink: #eef1f8; --panel-sub: #9aa6c0; --draft: #2a3350;
+    --unsent: rgba(255,255,255,.1); --unsent-ink: #9aa6c0;
+  }
+  #game[data-skin="night"] .talk {
+    background-image:
+      radial-gradient(circle at 12% 14%, rgba(255,255,255,.9) 0 1.4px, transparent 2px),
+      radial-gradient(circle at 34% 42%, rgba(255,255,255,.6) 0 1px, transparent 1.6px),
+      radial-gradient(circle at 58% 9%, rgba(255,255,255,.75) 0 1.2px, transparent 1.8px),
+      radial-gradient(circle at 76% 31%, rgba(255,255,255,.65) 0 1px, transparent 1.6px),
+      radial-gradient(circle at 90% 62%, rgba(255,255,255,.8) 0 1.5px, transparent 2.2px),
+      radial-gradient(circle at 22% 74%, rgba(255,255,255,.6) 0 1.1px, transparent 1.7px),
+      radial-gradient(circle at 48% 88%, rgba(255,255,255,.55) 0 1.2px, transparent 1.8px),
+      radial-gradient(circle at 68% 76%, rgba(255,255,255,.45) 0 1px, transparent 1.6px),
+      radial-gradient(circle at 6% 52%, rgba(255,255,255,.5) 0 1px, transparent 1.6px),
+      linear-gradient(180deg, #101630 0%, #1b2340 100%);
+  }
+  #game[data-skin="night"] .music-bar { background: #3a4668; }
+  #game[data-skin="sakura"] {
+    --phone: #ffe3eb; --header: #b34f6e; --their: #ffffff; --their-ink: #45202d; --their-sub: #8a5c6b;
+    --mine: #ff9db8; --mine-ink: #45101f; --meta: #a25a72; --note: rgba(160,70,100,.5);
+    --panel: #ffffff; --panel-ink: #3b1c27; --panel-sub: #8a5c6b; --draft: #fdeef2;
+    --unsent: rgba(255,255,255,.6); --unsent-ink: #8a5c6b;
+  }
+  #game[data-skin="sakura"] .talk {
+    background-image:
+      radial-gradient(60px 44px at 12% 16%, rgba(255,255,255,.75), transparent 70%),
+      radial-gradient(80px 60px at 86% 34%, rgba(255,255,255,.6), transparent 70%),
+      radial-gradient(70px 50px at 24% 78%, rgba(255,190,208,.7), transparent 70%),
+      radial-gradient(50px 40px at 74% 88%, rgba(255,255,255,.6), transparent 70%),
+      linear-gradient(180deg, #ffeef3 0%, #ffd3df 100%);
+  }
+  #game[data-skin="retro"] {
+    --phone: #c6d2a2; --header: #37452a; --their: #eef3dc; --their-ink: #1f2a12; --their-sub: #56653a;
+    --mine: #93b253; --mine-ink: #17210b; --meta: #4d5c33; --note: rgba(45,60,25,.55);
+    --panel: #f3f6e4; --panel-ink: #1f2a12; --panel-sub: #56653a; --draft: #e2e8ca;
+    --unsent: rgba(255,255,255,.45); --unsent-ink: #56653a; --accent: #d9662b;
+  }
+  #game[data-skin="retro"] .talk {
+    background-image:
+      repeating-linear-gradient(0deg, rgba(40,55,20,.07) 0 1px, transparent 1px 4px),
+      repeating-linear-gradient(90deg, rgba(40,55,20,.07) 0 1px, transparent 1px 4px);
+  }
+  #game[data-skin="retro"] .bubble { border-radius: 4px; font-family: "MS Gothic", "Osaka-Mono", "Hiragino Kaku Gothic ProN", monospace; }
+  #game[data-skin="retro"] .note .bubble { border-radius: 4px; }
+  #game[data-skin="retro"] .draft { border-radius: 6px; }
+  #game[data-skin="retro"] .btn-main { box-shadow: 0 4px 0 #a84a1c; }
+
+  /* ===== 最初の画面の、月額メンバーのおまけ（主役のボタンより小さく） ===== */
+  .mem-area { width: 100%; max-width: 300px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .mem-btn {
+    border: 2px solid #f0c9a8; border-radius: 16px; background: #fff; cursor: pointer; width: 100%;
+    font: inherit; color: var(--text); padding: 9px 14px; line-height: 1.4;
+  }
+  .mem-btn:active { transform: scale(.97); }
+  .mem-btn b { display: block; font-size: 15px; }
+  .mem-btn span { display: block; font-size: 11.5px; color: var(--sub); }
+  .mem-btn.lock b { color: var(--sub); }
+  .skins { display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .skins-label { font-size: 11.5px; color: var(--sub); font-weight: 700; margin-right: 2px; }
+  .skin {
+    position: relative; width: 36px; height: 36px; border-radius: 50%; border: 3px solid #fff; cursor: pointer; padding: 0;
+    box-shadow: 0 0 0 1px #c9d0db; font-size: 0;
+  }
+  .skin.on { box-shadow: 0 0 0 3px var(--accent); }
+  .skin.lock::after {
+    content: "🔒"; position: absolute; right: -7px; bottom: -6px; font-size: 13px; line-height: 1;
+  }
+  .mem-note { font-size: 12px; color: #d4691f; font-weight: 700; line-height: 1.6; min-height: 0; }
+  .mem-note:empty { display: none; }
+  /* 合言葉の欄は、文字を打てる・貼り付けられるようにする（body の user-select: none を外す） */
+  .gh-member input, .gh-support input { user-select: text; -webkit-user-select: text; }
   .curtain .who { font-size: 30px; font-weight: 800; }
   .curtain .when { font-size: 16px; opacity: .8; }
 
@@ -300,7 +391,14 @@
       <button class="btn btn-sub" id="startBtn">フリープレイ</button>
       <p class="daily-note" id="dailyNote">今日の5問は1日1回。みんな同じ問題です。</p>
     </div>
+    <!-- 月額メンバーのおまけ（限定の相手・トーク画面の着せかえ）。合言葉なしの人には鍵つきで見せる -->
+    <div class="mem-area">
+      <button class="mem-btn" id="partnerBtn"></button>
+      <div class="skins" id="skins"></div>
+      <p class="mem-note" id="memNote" aria-live="polite"></p>
+    </div>
     <div class="links"><a class="more-games" href="https://gunhana.com/">ほかのゲームも遊ぶ</a></div>
+    <div data-gh-member></div>
   </section>
 
   <!-- ゲーム -->
@@ -380,7 +478,7 @@
   </div>
 </div>
 
-<script src="scenes.js?v=3"></script>
+<script src="scenes.js?v=4"></script>
 <script src="daily.js?v=4"></script>
 <!-- ファイルを直したら ?v= の数字を1つ増やすと、古いものが残らない。開発用の一覧は、手元で必要なときだけ dev.js を読み込む行を足す -->
 <script>
@@ -388,14 +486,25 @@
 // ROUNDS 人を選び、それぞれのパターンを1つ選ぶ。
 // rand を渡すと、その乱数で選ぶ（今日の5問は日付から作った乱数で、全員同じ問題になる）
 let SCENES = [];
-let mode = "free"; // "daily"（今日の5問）か "free"（フリープレイ）
+let mode = "free"; // "daily"（今日の5問）か "free"（フリープレイ）か "partner"（限定の相手とだけ話す）
+// 月額メンバーの段（0＝なし、1＝おやつ、2＝ごはん、3＝ごちそう）。共通ファイルが読めなくても0で動く
+const lvl = () => { try { return window.ghMember ? window.ghMember.level() : 0; } catch (e) { return 0; } };
 // 遊べる場面：scenes.js の場面 ＋ 日付が過ぎた「今日の新作」（daily.js）
-function poolPeople() {
+// member が true のとき（メンバーのフリープレイ）だけ、限定の場面（extra）と限定の相手を足す。今日の5問には足さない
+function poolPeople(member = false) {
   const today = todayKey();
-  return PEOPLE.map(p => ({
+  const people = PEOPLE.map(p => ({
     ...p,
     variants: [...p.variants, ...dailyEntries().filter(d => d.who === p.who && d.date < today)],
   }));
+  if (!member) return people;
+  if (lvl() >= 1 && typeof MEMBER_SCENES !== "undefined") {
+    people.forEach(p => { p.extra = MEMBER_SCENES.filter(m => m.who === p.who).map(m => ({ ...m, mem: true })); });
+  }
+  if (lvl() >= 2 && typeof MEMBER_PEOPLE !== "undefined") {
+    MEMBER_PEOPLE.forEach(p => people.push({ ...p, variants: p.variants.map(v => ({ ...v, mem: true })) }));
+  }
+  return people;
 }
 // 今日の新作に日付をつける（DAILY_START の日が1日目。開始日が未定なら新作は出ない）
 function dailyEntries() {
@@ -407,8 +516,8 @@ function dailyEntries() {
     return { ...s, date, day: i + 1 };
   });
 }
-function buildDeck(rand = Math.random, count = ROUNDS, excludeWho = null) {
-  const people = poolPeople();
+function buildDeck(rand = Math.random, count = ROUNDS, excludeWho = null, member = false) {
+  const people = poolPeople(member);
   const order = people.map((_, i) => i).filter(i => people[i].who !== excludeWho);
   for (let i = order.length - 1; i > 0; i--) {
     const j = Math.floor(rand() * (i + 1));
@@ -416,10 +525,13 @@ function buildDeck(rand = Math.random, count = ROUNDS, excludeWho = null) {
   }
   return order.slice(0, Math.min(count, order.length)).map(i => {
     const p = people[i];
-    const v = p.variants[Math.floor(rand() * p.variants.length)];
+    // 限定の場面がある人は、ときどきそれが出る（extra はメンバーのフリープレイにしか付かない）
+    const list = p.extra && p.extra.length && rand() < MEMBER_RATE ? p.extra : p.variants;
+    const v = list[Math.floor(rand() * list.length)];
     return { who: p.who, icon: p.icon, status: p.status, personIndex: i, ...v };
   });
 }
+const MEMBER_RATE = 0.35; // 限定の場面がある人で、限定の場面が出る割合
 // 今日の5問：今までの場面から4問 ＋ 最後に「今日の新作」1問（新作がない日は5問とも今までの場面）
 function buildDailyDeck() {
   const rand = seededRandom(Number(todayKey().replace(/-/g, "")) * 7919);
@@ -597,7 +709,7 @@ function addRow(kind, html, meta = "", name = "") {
 function startGame(newMode = "free") {
   mode = newMode;
   round = 0; results = [];
-  SCENES = mode === "daily" ? buildDailyDeck() : buildDeck();
+  SCENES = mode === "daily" ? buildDailyDeck() : buildDeck(Math.random, ROUNDS, null, true);
   show("game");
   startRound();
 }
@@ -607,6 +719,17 @@ function startCustom(scenes) {
   mode = "free";
   round = 0; results = [];
   SCENES = scenes;
+  show("game");
+  startRound();
+}
+
+// 限定の相手とだけ話す（ごはんプランから）。場面は書いてある順に全部
+function startPartner() {
+  if (lvl() < 2) { lockedNote(2); return; }
+  const p = MEMBER_PEOPLE[0];
+  mode = "partner";
+  round = 0; results = [];
+  SCENES = p.variants.map(v => ({ who: p.who, icon: p.icon, status: p.status, personIndex: PEOPLE.length, ...v }));
   show("game");
   startRound();
 }
@@ -625,12 +748,13 @@ function startRound() {
   $("talkName").textContent = s.who;
   $("talkStatus").textContent = s.status || "";
   $("talkRound").textContent = `${round + 1} / ${SCENES.length}`;
+  applySkin();
   // 電池：場面に battery があればその値、なければ50〜100%のどれかで始まる（24時間では切れない）
   battStart = s.battery ?? 50 + Math.floor(Math.random() * 51);
   showBattery(battStart);
   // 通知：場面の通知 ＋ ときどき関係ない通知
   pendingBanners = [...(s.banners || [])];
-  if (Math.random() < 0.45) {
+  if (!s.quiet && Math.random() < 0.45) {
     const n = NOISE_BANNERS[Math.floor(Math.random() * NOISE_BANNERS.length)];
     pendingBanners.push({ at: 3 + Math.floor(Math.random() * 180), ...n });
   }
@@ -655,8 +779,8 @@ function startRound() {
   $("judge").className = "judge";
 
   // ラウンド開始の幕（短く）
-  $("cRound").textContent = s.isNew ? "NEW ★ 今日の新作" : `ROUND ${round + 1}`;
-  $("cRound").classList.toggle("new", !!s.isNew);
+  $("cRound").textContent = s.isNew ? "NEW ★ 今日の新作" : s.mem ? "★ メンバー限定" : `ROUND ${round + 1}`;
+  $("cRound").classList.toggle("new", !!(s.isNew || s.mem));
   $("cWho").textContent = `${s.icon} ${s.who}`;
   $("cWhen").textContent = `${clockText(s, 0)} ごろ`;
   $("curtain").style.display = "flex";
@@ -664,8 +788,8 @@ function startRound() {
     $("curtain").style.display = "none";
     // それまでのやりとり（history）があれば先に並べる
     (s.history || []).forEach(h => h.from === "mine"
-      ? addRow("mine", h.text, `既読<br>${clockText(s, 0)}`)
-      : addRow("their", h.text, clockText(s, 0), s.sender));
+      ? addRow("mine", h.text, `既読<br>${h.time || clockText(s, 0)}`)
+      : addRow("their", h.text, h.time || clockText(s, 0), s.sender));
     msgRow = addRow("their", s.message, clockText(s, 0), s.sender);
     if (s.song) addRow("their",
       `<div class="music"><b>🎵 おすすめの1曲</b><div class="music-bar"><i id="musicBar"></i></div><span id="musicTime">0:00 / 3:30</span></div>`,
@@ -878,7 +1002,7 @@ function showJudge(outcome, min, replied) {
   else sndSend();
 
   results.push({
-    who: s.who, icon: s.icon, personIndex: s.personIndex, isNew: !!s.isNew, score: outcome.score, min, replied,
+    who: s.who, icon: s.icon, personIndex: s.personIndex, isNew: !!s.isNew, mem: !!s.mem, score: outcome.score, min, replied,
     react: outcome.react, time: clockText(s, Math.min(min + 1, LIMIT_MIN)),
   });
 
@@ -905,7 +1029,7 @@ function next() {
 }
 
 /* ---- 結果 ---- */
-let shareText = "", resultBlob = null;
+let shareText = "", resultBlob = null, lastResult = null;
 const gameUrl = () => location.protocol.startsWith("http")
   ? location.origin + location.pathname.replace(/index\.html$/, "")
   : "https://gunhana.com/kidoku/";
@@ -915,12 +1039,16 @@ function showResult(res) {
   const max = res.length * 100;
   const hensachi = Math.round(35 + (total / max) * 40);
   const t = RESULT_TITLES.find(r => total / max >= r.min);
-  const modeLabel = mode === "daily" ? `${todayLabel()} の5問` : "フリープレイ";
+  const modeLabel = mode === "daily" ? `${todayLabel()} の5問` : mode === "partner" ? "限定の相手" : "フリープレイ";
   $("resMode").textContent = modeLabel;
   $("resScore").textContent = hensachi;
   $("resTitle").textContent = `「${t.title}」`;
   $("resComment").textContent = t.comment;
   $("retryBtn").textContent = mode === "daily" ? "フリープレイで遊ぶ" : "もう一回";
+  // 限定の相手の自己ベスト（無料の記録とは別のキー）
+  if (mode === "partner" && hensachi > partnerBest()) {
+    try { localStorage.setItem(PARTNER_KEY, String(hensachi)); } catch (e) { /* 保存できなくても遊べる */ }
+  }
   show("result");
   $("result").scrollTop = 0;
   if (hensachi >= 65) confetti(60);
@@ -928,20 +1056,27 @@ function showResult(res) {
   // シェア文は答えがバレないよう、色のマスだけで結果を見せる
   const square = sc => sc >= 90 ? "🟩" : sc >= 50 ? "🟨" : "🟥";
   const squares = res.map(r => r.icon + square(r.score)).join(" ");
-  const head = mode === "daily" ? `【既読から何分？】${todayLabel()} の5問` : "【既読から何分？】";
+  const head = mode === "daily" ? `【既読から何分？】${todayLabel()} の5問` : mode === "partner" ? "【既読から何分？】アプリで知り合った人 編" : "【既読から何分？】";
   shareText = `${head}\n返信偏差値 ${hensachi}「${t.title}」\n\n${squares}\n\n#既読から何分`;
 
   // 結果のトーク一覧を画像にする
-  const canvas = drawResultImage(res, { hensachi, title: t.title, modeLabel });
+  lastResult = { res, info: { hensachi, title: t.title, modeLabel } };
+  paintResult();
+  $("shareNote").textContent = "";
+}
+// 結果の画像を描く（メンバーの段や着せかえが変わったら、描き直す）
+function paintResult() {
+  if (!lastResult) return;
+  const canvas = drawResultImage(lastResult.res, lastResult.info);
   $("resImg").src = canvas.toDataURL("image/png");
+  if (!$("shareModal").hidden) $("shareImg").src = $("resImg").src;
   resultBlob = null;
   canvas.toBlob(b => { resultBlob = b; }, "image/png");
-  $("shareNote").textContent = "";
 }
 
 /* 結果画像：スマホのトーク一覧のような1枚の絵（1080×1350）
    相手ごとに「最後に来た反応」を並べる。何分で返すのが正解かは書かない */
-const AVATAR_COLORS = ["#ff8fab", "#5c7cfa", "#868e96", "#20c997", "#fab005", "#f783ac", "#845ef7", "#15aabf"];
+const AVATAR_COLORS = ["#ff8fab", "#5c7cfa", "#868e96", "#20c997", "#fab005", "#f783ac", "#845ef7", "#15aabf", "#f2743a"];
 const IMG_FONT = '"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",sans-serif';
 function drawResultImage(res, info) {
   const W = 1080, H = 1350;
@@ -961,20 +1096,30 @@ function drawResultImage(res, info) {
     return out;
   };
 
+  const skin = currentSkin(); // 着せかえを選んでいたら、画像の色も合わせる
   g.fillStyle = "#ffffff"; g.fillRect(0, 0, W, H);
 
   // 上：タイトルと返信偏差値
-  g.fillStyle = "#2b3445"; g.fillRect(0, 0, W, 300);
+  g.fillStyle = skin.head; g.fillRect(0, 0, W, 300);
   g.fillStyle = "#ffffff"; g.font = font(800, 52); g.textBaseline = "alphabetic"; g.textAlign = "left";
   g.fillText("既読から何分？", 60, 110);
   g.fillStyle = "rgba(255,255,255,.7)"; g.font = font(700, 32);
   g.fillText(info.modeLabel, 60, 165);
+  if (lvl() >= 1) { // 月額メンバーには「★ サポーター」の印
+    const sx = 60 + g.measureText(info.modeLabel).width + 22;
+    g.font = font(800, 24);
+    const sw = g.measureText("★ サポーター").width + 40;
+    round(sx, 131, sw, 44, 22, "#ffc83d");
+    g.fillStyle = "#3a2a00"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillText("★ サポーター", sx + sw / 2, 154);
+    g.textAlign = "left"; g.textBaseline = "alphabetic";
+  }
   g.fillStyle = "#ffffff"; g.font = font(800, 44);
   g.fillText(`「${info.title}」`, 44, 250);
   g.textAlign = "right";
   g.fillStyle = "rgba(255,255,255,.7)"; g.font = font(700, 28);
   g.fillText("返信偏差値", W - 60, 90);
-  g.fillStyle = "#ff5a7a"; g.font = font(900, 150);
+  g.fillStyle = skin.num; g.font = font(900, 150);
   g.fillText(String(info.hensachi), W - 56, 230);
 
   // 中：トーク一覧
@@ -997,6 +1142,13 @@ function drawResultImage(res, info) {
       g.fillText("NEW", nx + 46, y + 50);
       g.textAlign = "left"; g.textBaseline = "alphabetic";
     }
+    if (r.mem) { // メンバー限定の場面には「★ 限定」の札
+      const nx = 200 + g.measureText(r.who).width + 16;
+      round(nx, y + 28, 124, 42, 21, "#ffc83d");
+      g.fillStyle = "#3a2a00"; g.font = font(800, 24); g.textAlign = "center"; g.textBaseline = "middle";
+      g.fillText("★ 限定", nx + 62, y + 50);
+      g.textAlign = "left"; g.textBaseline = "alphabetic";
+    }
     g.fillStyle = "#5c6575"; g.font = font(400, 31);
     wrap(r.react || "", 640, 2).forEach((line, k) => g.fillText(line, 200, y + 108 + k * 40));
     // 右：時刻と点数
@@ -1011,8 +1163,8 @@ function drawResultImage(res, info) {
   });
 
   // 下：ハッシュタグとURL
-  g.fillStyle = "#fff0f3"; g.fillRect(0, H - 120, W, 120);
-  g.textAlign = "left"; g.fillStyle = "#ff5a7a"; g.font = font(800, 36);
+  g.fillStyle = skin.foot; g.fillRect(0, H - 120, W, 120);
+  g.textAlign = "left"; g.fillStyle = skin.tag; g.font = font(800, 36);
   g.fillText("#既読から何分", 60, H - 48);
   g.textAlign = "right"; g.fillStyle = "#5c6575"; g.font = font(700, 28);
   g.fillText(gameUrl().replace(/^https?:\/\//, "").replace(/\/$/, ""), W - 60, H - 50);
@@ -1082,6 +1234,61 @@ function confetti(n) {
   }
 }
 
+/* ---- 月額メンバーのおまけ（限定の相手・トーク画面の着せかえ） ---- */
+// 着せかえ：トーク画面の色の組（CSS の #game[data-skin]）と、結果の画像の色。lv は要る段
+const SKINS = [
+  { id: "",       name: "いつもの色", lv: 0, dot: "linear-gradient(135deg,#9fb6d4 50%,#8ee08a 50%)", head: "#2b3445", num: "#ff5a7a", tag: "#ff5a7a", foot: "#fff0f3" },
+  { id: "night",  name: "夜",         lv: 1, dot: "linear-gradient(135deg,#141a2e 50%,#5b6fe6 50%)", head: "#0f1528", num: "#9db0ff", tag: "#5466d6", foot: "#eef1ff" },
+  { id: "sakura", name: "さくら",     lv: 1, dot: "linear-gradient(135deg,#ffd3df 50%,#ff9db8 50%)", head: "#b34f6e", num: "#fff1b8", tag: "#b34f6e", foot: "#fff0f3" },
+  { id: "retro",  name: "レトロ",     lv: 1, dot: "linear-gradient(135deg,#c6d2a2 50%,#93b253 50%)", head: "#37452a", num: "#cfe56f", tag: "#5d7a2c", foot: "#f1f5e0" },
+];
+const SKIN_KEY = "kidoku-skin", PARTNER_KEY = "kidoku-partner-best";
+function savedSkin() { try { return localStorage.getItem(SKIN_KEY) || ""; } catch (e) { return ""; } }
+// いま使える着せかえ（選んでいても、段が足りなければ「いつもの色」）
+function currentSkin() {
+  const k = SKINS.find(x => x.id === savedSkin());
+  return k && k.lv <= lvl() ? k : SKINS[0];
+}
+function applySkin() { $("game").dataset.skin = currentSkin().id; }
+function partnerBest() { try { return Number(localStorage.getItem(PARTNER_KEY)) || 0; } catch (e) { return 0; } }
+// 鍵つきを押したとき：短く知らせて、合言葉の入口を見せる
+function lockedNote(need) {
+  $("memNote").innerHTML = need >= 2 && lvl() === 1
+    ? "ごはんプランのおまけです。"
+    : "月額メンバー限定です。<br>下の「★ 月額メンバーの方はこちら」から。";
+  const door = document.querySelector("[data-gh-member]");
+  if (door && door.scrollIntoView) door.scrollIntoView({ block: "nearest" });
+}
+// 最初の画面のおまけを描く（段が変わったら、読み込み直さずに描き直す）
+function refreshMember() {
+  const open = lvl() >= 2, best = partnerBest();
+  $("partnerBtn").classList.toggle("lock", !open);
+  $("partnerBtn").innerHTML = `<b>${open ? "📱" : "🔒"} 限定の相手と話す</b><span>${
+    lvl() === 1 ? "アプリで知り合った人（ごはんプランのおまけ）"
+    : !open ? "アプリで知り合った人（月額メンバー限定）"
+    : best ? `アプリで知り合った人　ベスト：返信偏差値 ${best}`
+    : "アプリで知り合った人（5つの場面）"}</span>`;
+  const now = currentSkin().id;
+  $("skins").innerHTML = `<span class="skins-label">トークの色</span>` + SKINS.map(k =>
+    `<button class="skin${k.id === now ? " on" : ""}${k.lv > lvl() ? " lock" : ""}" data-skin="${k.id}" style="background:${k.dot}" aria-label="${k.name}${k.lv > lvl() ? "（月額メンバー限定）" : ""}">${k.name}</button>`).join("");
+  applySkin();
+}
+$("skins").onclick = e => {
+  const b = e.target.closest(".skin");
+  if (!b) return;
+  const k = SKINS.find(x => x.id === b.dataset.skin);
+  if (k.lv > lvl()) { lockedNote(k.lv); return; }
+  try { localStorage.setItem(SKIN_KEY, k.id); } catch (e2) { /* 保存できなくても遊べる */ }
+  $("memNote").textContent = `トーク画面：${k.name}`;
+  refreshMember();
+};
+$("partnerBtn").onclick = startPartner;
+window.addEventListener("gh-member", () => {
+  $("memNote").textContent = "";
+  refreshMember();
+  if ($("result").style.display === "flex") paintResult();
+});
+
 /* ---- ボタン ---- */
 $("dailyBtn").onclick = startDaily;
 $("startBtn").onclick = () => startGame("free");
@@ -1093,13 +1300,14 @@ $("whyBtn").onclick = () => {
   $("explain").style.display = open ? "block" : "none";
   $("whyBtn").textContent = open ? "解説を閉じる" : "解説を見る";
 };
-$("retryBtn").onclick = () => startGame("free");
+$("retryBtn").onclick = () => mode === "partner" && lvl() >= 2 ? startPartner() : startGame("free");
 $("shareBtn").onclick = share;
 $("imgBtn").onclick = shareImage;
 $("openShareBtn").onclick = () => { $("shareImg").src = $("resImg").src; $("shareNote").textContent = ""; $("shareModal").hidden = false; };
 $("closeShareBtn").onclick = () => { $("shareModal").hidden = true; };
-$("toTitleBtn").onclick = () => { refreshTitle(); show("title"); };
+$("toTitleBtn").onclick = () => { refreshTitle(); refreshMember(); show("title"); };
 refreshTitle();
+refreshMember();
 </script>
 <!-- アクセス解析ここから -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-50PH44ZQKQ"></script>
@@ -1164,6 +1372,7 @@ refreshTitle();
 })();
 </script>
 <!-- アクセス解析ここまで -->
+<script>window.GH_PERKS=[["月550円",["限定の場面（6つ）","トーク画面の着せかえ（3色）","結果の画像に「★ サポーター」の印"]],["月1,100円",["月550円のおまけを全部","＋ 限定の相手「アプリで知り合った人」（5つの場面）","＋ その相手とだけ、続けて話せる"]],["月3,300円",["月1,100円と月550円のおまけを全部","＋ 月に1つ、場面をリクエスト"]]];</script>
 <script src="https://gunhana.com/gunhana-support.js" defer></script>
 </body>
 </html>
