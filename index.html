@@ -379,6 +379,83 @@
 </style>
 </head>
 <body>
+<!-- 遊び方とコツここから（tools/howto/add.py が入れる） -->
+<style>
+#gh-howto,#gh-howto *{all:revert;box-sizing:border-box;}
+#gh-howto{--p:#fffaf2;--t:#3a332c;--a:#b9520c;--l:#ecd9c3;position:fixed;inset:0;margin:auto;width:min(92vw,520px);max-width:none;height:fit-content;max-height:86vh;max-height:86dvh;padding:0;border:0;border-radius:18px;background:var(--p);color:var(--t);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;box-shadow:0 12px 50px rgba(0,0,0,.45);font:400 15px/1.75 "Hiragino Sans","Yu Gothic UI","Noto Sans JP",Meiryo,sans-serif;letter-spacing:0;text-align:left;text-shadow:none;writing-mode:horizontal-tb;cursor:auto;user-select:text;-webkit-user-select:text;}
+#gh-howto.dark{--p:#1d1a18;--t:#e8e0d4;--a:#e2a765;--l:#453c33;}
+#gh-howto::backdrop{background:rgba(0,0,0,.6);}
+#gh-howto .hd{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 10px 10px 20px;background:var(--p);border-bottom:1px solid var(--l);}
+#gh-howto h2{margin:0;font-size:18px;line-height:1.4;font-weight:800;}
+#gh-howto .bd{padding:14px 20px 20px;}
+#gh-howto h3{margin:18px 0 6px;font-size:16px;line-height:1.4;font-weight:800;color:var(--a);}
+#gh-howto p{margin:0;}
+#gh-howto ol,#gh-howto ul{margin:0;padding-left:1.5em;}
+#gh-howto li{margin:0 0 7px;}
+#gh-howto li::marker{color:var(--a);font-weight:800;}
+#gh-howto a{color:var(--a);font-weight:700;}
+#gh-howto .more{margin-top:14px;}
+#gh-howto button{font:800 15px/1 "Hiragino Sans","Yu Gothic UI","Noto Sans JP",Meiryo,sans-serif;color:var(--t);cursor:pointer;touch-action:manipulation;}
+#gh-howto .x{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:none;font-size:22px;}
+#gh-howto .ok{display:block;width:100%;height:48px;margin-top:18px;border:2px solid var(--a);border-radius:999px;background:none;color:var(--a);}
+#gh-howto button:focus-visible,#gh-howto a:focus-visible{outline:3px solid var(--a);outline-offset:2px;}
+#gh-howto:focus{outline:none;}
+a.gh-howto-open{cursor:pointer;white-space:nowrap;}
+</style>
+<dialog id="gh-howto" tabindex="-1" aria-labelledby="gh-howto-h">
+<div class="hd"><h2 id="gh-howto-h">遊び方とコツ</h2><button type="button" class="x" aria-label="とじる">✕</button></div>
+<div class="bd">
+<p>届いたメッセージに、何分後に返すのがちょうどいいかを当てるゲームです。好きな人、上司、元恋人、母など、相手と用件によって正解の時間が変わります。</p>
+<h3>遊び方</h3>
+<ol>
+  <li>最初の画面で「今日の5問」か「フリープレイ」を選びます。「今日の5問」は1日1回で、みんな同じ問題です。</li>
+  <li>メッセージが届くと、すぐ既読がついて時計が進みます。返事の文は、もう入力してあります。</li>
+  <li>ここだと思う時間に「送信」を押します。電話の場面では、「送信」のかわりに電話のボタンが出ます。</li>
+  <li>返さないまま24時間たつと、既読スルーになります。スマホの電池が切れた時も同じです。</li>
+  <li>1問100点です。正解の時間のまん中に近いほど高く、外れるほど急に下がります。</li>
+  <li>5問が終わると、返信偏差値と称号が出ます。</li>
+</ol>
+<h3>コツ</h3>
+<ul>
+  <li>時計は、だんだん速く進みます。最初の1時間は9秒ほどですが、24時間までは全部で約23秒です。長く待つ時ほど、早めに指を構えましょう。</li>
+  <li>届いた時刻を先に見ましょう。夜中なのか、仕事中なのかで、同じ文でもちょうどいい間が変わります。</li>
+  <li>入力してある返事も手がかりです。その文がいちばん自然に聞こえる時間を考えます。</li>
+  <li>待っている間に、写真や続きの発言が届くことがあります。全部見てから返したほうがいい場面もあります。</li>
+  <li>上に出る通知には、関係のない物もまざっています。相手の話とつながる物だけ気にしましょう。</li>
+  <li>外した時は「解説を見る」を押すと、その時間が正解になる理由が読めます。</li>
+</ul>
+<p class="more"><a href="https://gunhana.com/games/kidoku.html" target="_blank" rel="noopener">このゲームのくわしい紹介を読む</a></p>
+<button type="button" class="ok">とじる</button>
+</div>
+</dialog>
+<script>
+(function () {
+  var d = document.getElementById('gh-howto');
+  function near(e, s) { return e.target && e.target.closest && e.target.closest(s); }
+  function open() {
+    if (d.open) return;
+    if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+    d.focus(); d.scrollTop = 0;   // ✕ に印が付いたままだと、スペースキーで閉じてしまう
+    if (window.ghTrack) window.ghTrack('howto');
+  }
+  function close() { if (d.close) d.close(); else d.removeAttribute('open'); }
+  ['pointerdown', 'pointermove', 'pointerup', 'mousedown', 'mousemove', 'mouseup', 'touchstart', 'touchmove', 'touchend', 'wheel', 'keydown', 'keyup', 'click'].forEach(function (t) {
+    addEventListener(t, function (e) {
+      var btn = near(e, '.gh-howto-open');
+      if (!d.open && (!btn || /move|wheel/.test(t))) return;
+      e.stopImmediatePropagation();
+      if (!d.open) {
+        if (t === 'click' || (t === 'keydown' && e.key === ' ')) { e.preventDefault(); open(); }
+      } else if (t === 'click') {
+        if (btn) e.preventDefault();
+        else if (e.target === d) { var r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) close(); }
+        else if (near(e, '#gh-howto button')) close();
+      }
+    }, { capture: true, passive: false });
+  });
+})();
+</script>
+<!-- 遊び方とコツここまで -->
 <div class="phone" id="phone">
 
   <!-- タイトル -->
@@ -397,7 +474,7 @@
       <div class="skins" id="skins"></div>
       <p class="mem-note" id="memNote" aria-live="polite"></p>
     </div>
-    <div class="links"><a class="more-games" href="https://gunhana.com/">ほかのゲームも遊ぶ</a></div>
+    <div class="links"><a class="more-games gh-howto-open" href="#gh-howto">遊び方とコツ</a><a class="more-games" href="https://gunhana.com/">ほかのゲームも遊ぶ</a></div>
     <div data-gh-member></div>
   </section>
 
@@ -457,7 +534,7 @@
       <button class="btn btn-sub" id="toTitleBtn">タイトルへ</button>
     </div>
     <div class="links">
-      <a class="more-games" href="https://gunhana.com/">ほかのゲームも遊ぶ</a>
+      <a class="more-games gh-howto-open" href="#gh-howto">遊び方とコツ</a><a class="more-games" href="https://gunhana.com/">ほかのゲームも遊ぶ</a>
       <a class="author-x" href="https://x.com/gunhana_games" target="_blank" rel="noopener">作者のX</a>
     </div>
     <div data-gh-support></div>
