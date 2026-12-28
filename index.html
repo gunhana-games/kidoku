@@ -381,51 +381,127 @@
 <body>
 <!-- 遊び方とコツここから（tools/howto/add.py が入れる） -->
 <style>
-#gh-howto,#gh-howto *{all:revert;box-sizing:border-box;}
-#gh-howto{--p:#fffaf2;--t:#3a332c;--a:#b9520c;--l:#ecd9c3;position:fixed;inset:0;margin:auto;width:min(92vw,520px);max-width:none;height:fit-content;max-height:86vh;max-height:86dvh;padding:0;border:0;border-radius:18px;background:var(--p);color:var(--t);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;box-shadow:0 12px 50px rgba(0,0,0,.45);font:400 15px/1.75 "Hiragino Sans","Yu Gothic UI","Noto Sans JP",Meiryo,sans-serif;letter-spacing:0;text-align:left;text-shadow:none;writing-mode:horizontal-tb;cursor:auto;user-select:text;-webkit-user-select:text;}
-#gh-howto.dark{--p:#1d1a18;--t:#e8e0d4;--a:#e2a765;--l:#453c33;}
+#gh-howto,#gh-howto *:not(svg,svg *){all:revert;box-sizing:border-box;}
+#gh-howto::before,#gh-howto::after,#gh-howto *::before,#gh-howto *::after{all:revert;content:none;}
+#gh-howto{--p:#ffffff;--t:#23262b;--s:#59606a;--a:#c2410c;--l:#e3e5e8;--f:#f4f5f7;position:fixed;inset:0;margin:auto;width:min(94vw,860px);max-width:none;height:fit-content;max-height:92vh;max-height:92dvh;padding:0;border:0;border-radius:20px;background:var(--p);color:var(--t);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;box-shadow:0 12px 50px rgba(0,0,0,.45);font:400 15px/1.7 "Hiragino Sans","Yu Gothic UI","Noto Sans JP",Meiryo,sans-serif;letter-spacing:0;text-align:left;text-shadow:none;writing-mode:horizontal-tb;cursor:auto;user-select:text;-webkit-user-select:text;}
+#gh-howto.dark{--p:#1b1c20;--t:#f0f0ee;--s:#b4b6bb;--a:#f0a95c;--l:#3a3c43;--f:#27292f;}
 #gh-howto::backdrop{background:rgba(0,0,0,.6);}
-#gh-howto .hd{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 10px 10px 20px;background:var(--p);border-bottom:1px solid var(--l);}
-#gh-howto h2{margin:0;font-size:18px;line-height:1.4;font-weight:800;}
-#gh-howto .bd{padding:14px 20px 20px;}
-#gh-howto h3{margin:18px 0 6px;font-size:16px;line-height:1.4;font-weight:800;color:var(--a);}
-#gh-howto p{margin:0;}
-#gh-howto ol,#gh-howto ul{margin:0;padding-left:1.5em;}
-#gh-howto li{margin:0 0 7px;}
-#gh-howto li::marker{color:var(--a);font-weight:800;}
-#gh-howto a{color:var(--a);font-weight:700;}
-#gh-howto .more{margin-top:14px;}
-#gh-howto button{font:800 15px/1 "Hiragino Sans","Yu Gothic UI","Noto Sans JP",Meiryo,sans-serif;color:var(--t);cursor:pointer;touch-action:manipulation;}
-#gh-howto .x{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:none;font-size:22px;}
-#gh-howto .ok{display:block;width:100%;height:48px;margin-top:18px;border:2px solid var(--a);border-radius:999px;background:none;color:var(--a);}
-#gh-howto button:focus-visible,#gh-howto a:focus-visible{outline:3px solid var(--a);outline-offset:2px;}
 #gh-howto:focus{outline:none;}
+#gh-howto .hd{position:sticky;top:0;z-index:5;padding:8px 8px 10px 20px;background:var(--p);border-bottom:1px solid var(--l);}
+#gh-howto .tt{display:flex;align-items:center;justify-content:space-between;}
+#gh-howto h2{margin:0;font-size:19px;line-height:1.4;font-weight:800;}
+#gh-howto .nv{display:flex;gap:8px;padding-right:12px;}
+#gh-howto button{font:700 14px/1.2 "Hiragino Sans","Yu Gothic UI","Noto Sans JP",Meiryo,sans-serif;color:var(--t);cursor:pointer;touch-action:manipulation;letter-spacing:0;}
+#gh-howto .nv button{flex:1;max-width:170px;min-height:40px;padding:4px 6px;border:0;border-radius:10px;background:var(--f);}
+#gh-howto .x{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:none;font-size:22px;}
+#gh-howto .bd{padding:18px 20px 22px;}
+#gh-howto p{margin:0;}
+#gh-howto .goal{font-size:18px;line-height:1.6;font-weight:800;text-wrap:pretty;}
+#gh-howto .lead{margin-top:6px;color:var(--s);}
+#gh-howto section{margin-top:30px;scroll-margin-top:112px;}
+#gh-howto h3{margin:0 0 14px;padding-bottom:6px;border-bottom:3px solid var(--a);font-size:20px;line-height:1.4;font-weight:800;}
+#gh-howto ol,#gh-howto ul{list-style:none;margin:0;padding:0;}
+#gh-howto li{margin:0;}
+#gh-howto b{display:block;font-size:16.5px;line-height:1.45;font-weight:800;text-wrap:pretty;}
+#gh-howto li p{margin-top:3px;font-size:15px;line-height:1.65;}
+#gh-howto .pic{position:relative;display:block;overflow:hidden;border-radius:12px;background:var(--f);}
+#gh-howto .pic::after{content:"";position:absolute;inset:0;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(90,95,105,.28);pointer-events:none;}
+#gh-howto .pic img{display:block;width:100%;height:100%;object-fit:cover;}
+#gh-howto .st{display:grid;grid-template-columns:1fr;gap:26px 22px;}
+#gh-howto .st .pic{aspect-ratio:4/3;margin-bottom:10px;}
+#gh-howto .st .tx{display:grid;grid-template-columns:32px 1fr;column-gap:10px;}
+#gh-howto .st .n{width:32px;height:32px;border-radius:50%;background:var(--a);color:var(--p);font-size:17px;line-height:32px;font-weight:800;text-align:center;}
+#gh-howto .st b{padding-top:4px;}
+#gh-howto .it{display:grid;grid-template-columns:1fr;gap:0 24px;}
+#gh-howto .it li{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--l);}
+#gh-howto .it .pic{width:84px;height:84px;}
+#gh-howto .it .fit img{object-fit:contain;padding:6px;}
+#gh-howto .tag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:6px;font-size:12.5px;line-height:1.6;font-weight:700;vertical-align:2px;white-space:nowrap;}
+#gh-howto .good{background:#d9f2e1;color:#0c5a2b;}
+#gh-howto .bad{background:#fde0dd;color:#93190f;}
+#gh-howto .etc{background:var(--f);color:var(--t);}
+#gh-howto table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.6;}
+#gh-howto th,#gh-howto td{padding:9px 4px;border-bottom:1px solid var(--l);text-align:left;vertical-align:top;}
+#gh-howto th{width:42%;font-weight:800;padding-right:12px;}
+#gh-howto .tp{display:grid;grid-template-columns:1fr;gap:18px 24px;}
+#gh-howto .tp li{display:grid;gap:12px;align-items:start;}
+#gh-howto .tp li.has{grid-template-columns:128px 1fr;}
+#gh-howto .tp .pic{width:128px;aspect-ratio:1;}
+#gh-howto .tp .no{padding-left:14px;border-left:4px solid var(--a);}
+#gh-howto .gh-more{margin-top:26px;}
+#gh-howto .gh-more a{color:var(--a);font-weight:700;}
+#gh-howto .ok{display:block;width:100%;max-width:360px;min-height:50px;margin:24px auto 0;border:0;border-radius:999px;background:var(--a);color:var(--p);font-size:16px;}
+#gh-howto button:focus-visible,#gh-howto a:focus-visible{outline:3px solid var(--a);outline-offset:2px;}
+#gh-howto .mk{position:absolute;left:var(--x);top:var(--y);width:0;height:0;pointer-events:none;}
+#gh-howto .mk svg{position:absolute;left:-15px;top:-5px;width:52px;height:62px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45));}
+#gh-howto .mk.l svg{left:-37px;transform:scaleX(-1);}
+#gh-howto .mk.u svg{top:-57px;transform:scaleY(-1);}
+#gh-howto .mk i{position:absolute;left:-24px;top:-24px;width:48px;height:48px;border:4px solid #fff;border-radius:50%;background:rgba(255,90,30,.45);box-shadow:0 0 0 2px rgba(0,0,0,.35);}
+#gh-howto .ring{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);transform:translate(-50%,-50%);border:4px solid #ff4a1c;border-radius:14px;box-shadow:0 0 0 2px #fff,inset 0 0 0 2px #fff;pointer-events:none;}
+#gh-howto .arw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+#gh-howto .lb{position:absolute;left:8px;bottom:8px;padding:3px 10px;border-radius:8px;background:rgba(20,22,26,.85);color:#fff;font-size:13px;line-height:1.5;font-weight:700;}
+@media (prefers-reduced-motion:no-preference){
+#gh-howto .tap i{animation:ghT 1.8s ease-out infinite;}
+#gh-howto .hold i{animation:ghH 2.4s ease-in-out infinite;}
+#gh-howto .swipe{animation:ghS 2.2s ease-in-out infinite;}
+}
+@keyframes ghT{0%{transform:scale(.45);opacity:0;}25%{opacity:1;}70%,100%{transform:scale(1.15);opacity:0;}}
+@keyframes ghH{0%,100%{transform:scale(.7);}50%{transform:scale(1.15);}}
+@keyframes ghS{0%{left:var(--x);top:var(--y);opacity:0;}12%{opacity:1;}70%{left:var(--x2);top:var(--y2);opacity:1;}88%,100%{left:var(--x2);top:var(--y2);opacity:0;}}
+@media (min-width:700px){
+#gh-howto .bd{padding:24px 32px 30px;}
+#gh-howto .hd{padding-left:32px;}
+#gh-howto .st,#gh-howto .it,#gh-howto .tp{grid-template-columns:1fr 1fr;}
+#gh-howto .goal{font-size:21px;}
+#gh-howto .st.n3{grid-template-columns:1fr 1fr 1fr;}
+}
+@media (max-width:350px){
+#gh-howto .bd{padding:14px 14px 18px;}
+#gh-howto .hd{padding-left:14px;}
+#gh-howto .tp li.has{grid-template-columns:96px 1fr;}
+#gh-howto .tp .pic{width:96px;}
+#gh-howto .it li{grid-template-columns:72px 1fr;}
+#gh-howto .it .pic{width:72px;height:72px;}
+}
 a.gh-howto-open{cursor:pointer;white-space:nowrap;}
 </style>
-<dialog id="gh-howto" tabindex="-1" aria-labelledby="gh-howto-h">
-<div class="hd"><h2 id="gh-howto-h">遊び方とコツ</h2><button type="button" class="x" aria-label="とじる">✕</button></div>
+<dialog id="gh-howto" tabindex="-1" style="--a:#c8284f" aria-labelledby="gh-howto-h">
+<div class="hd"><div class="tt"><h2 id="gh-howto-h">遊び方とコツ</h2><button type="button" class="x" aria-label="とじる">✕</button></div><div class="nv"><button type="button" value="0">遊び方</button><button type="button" value="1">画面の見方</button><button type="button" value="2">コツ</button></div></div>
 <div class="bd">
-<p>届いたメッセージに、何分後に返すのがちょうどいいかを当てるゲームです。好きな人、上司、元恋人、母など、相手と用件によって正解の時間が変わります。</p>
+<p class="goal">届いたメッセージに、何分後に返すのがちょうどいいかを当てるゲームです。</p>
+<p class="lead">早すぎても、遅すぎてもダメ。5問で「返信偏差値」が出ます。</p>
+<section>
 <h3>遊び方</h3>
-<ol>
-  <li>最初の画面で「今日の5問」か「フリープレイ」を選びます。「今日の5問」は1日1回で、みんな同じ問題です。</li>
-  <li>メッセージが届くと、すぐ既読がついて時計が進みます。返事の文は、もう入力してあります。</li>
-  <li>ここだと思う時間に「送信」を押します。電話の場面では、「送信」のかわりに電話のボタンが出ます。</li>
-  <li>返さないまま24時間たつと、既読スルーになります。スマホの電池が切れた時も同じです。</li>
-  <li>1問100点です。正解の時間のまん中に近いほど高く、外れるほど急に下がります。</li>
-  <li>5問が終わると、返信偏差値と称号が出ます。</li>
+<ol class="st">
+<li><span class="pic"><img src="howto/s1.webp" alt="「フリープレイ」を押す" width="608" height="456" loading="lazy" decoding="async"><span class="mk tap" style="--x:74%;--y:78%"><i></i><svg viewBox="0 0 52 62" aria-hidden="true"><path d="M15 6c3 0 5 2 5 5v17c1-2 8-2 8 2 1-2 8-2 8 2 1-2 8-1 8 4v9c0 9-6 15-15 15-7 0-11-3-14-8L6 41c-2-4 2-7 5-4V11c0-3 1-5 4-5z" fill="#fff" stroke="#23262b" stroke-width="2.5" stroke-linejoin="round"/></svg></span></span><div class="tx"><span class="n">1</span><div><b>「フリープレイ」を押す</b><p>毎回ちがう5問が、何回でも遊べます。「今日の5問」のボタンがある日は、みんなと同じ問題を1日1回遊べます。</p></div></div></li>
+<li><span class="pic"><img src="howto/s2.webp" alt="相手と、時刻と、用件を読む" width="600" height="450" loading="lazy" decoding="async"><span class="ring" style="--x:45%;--y:55%;--w:86%;--h:24%"></span><span class="ring" style="--x:11%;--y:7%;--w:20%;--h:13%"></span></span><div class="tx"><span class="n">2</span><div><b>相手と、時刻と、用件を読む</b><p>だれから、何時に、どんなメッセージが来たかを見ます。開いた時から既読がついています。</p></div></div></li>
+<li><span class="pic"><img src="howto/s3.webp" alt="ここだと思う時間に「送信」" width="780" height="585" loading="lazy" decoding="async"><span class="ring" style="--x:50%;--y:66%;--w:36%;--h:30%"></span><span class="mk tap u" style="--x:84%;--y:76%"><i></i><svg viewBox="0 0 52 62" aria-hidden="true"><path d="M15 6c3 0 5 2 5 5v17c1-2 8-2 8 2 1-2 8-2 8 2 1-2 8-1 8 4v9c0 9-6 15-15 15-7 0-11-3-14-8L6 41c-2-4 2-7 5-4V11c0-3 1-5 4-5z" fill="#fff" stroke="#23262b" stroke-width="2.5" stroke-linejoin="round"/></svg></span></span><div class="tx"><span class="n">3</span><div><b>ここだと思う時間に「送信」</b><p>時計はひとりでに進みます。返事の文は入力ずみなので、押すだけです。送信は1問に1回です。</p></div></div></li>
+<li><span class="pic"><img src="howto/s4.webp" alt="5問の点で偏差値が決まる" width="672" height="504" loading="lazy" decoding="async"><span class="ring" style="--x:50%;--y:48%;--w:28%;--h:30%"></span></span><div class="tx"><span class="n">4</span><div><b>5問の点で偏差値が決まる</b><p>1問100点です。ちょうどいい時間のまん中に近いほど、高い点になります。</p></div></div></li>
 </ol>
-<h3>コツ</h3>
-<ul>
-  <li>時計は、だんだん速く進みます。最初の1時間は9秒ほどですが、24時間までは全部で約23秒です。長く待つ時ほど、早めに指を構えましょう。</li>
-  <li>届いた時刻を先に見ましょう。夜中なのか、仕事中なのかで、同じ文でもちょうどいい間が変わります。</li>
-  <li>入力してある返事も手がかりです。その文がいちばん自然に聞こえる時間を考えます。</li>
-  <li>待っている間に、写真や続きの発言が届くことがあります。全部見てから返したほうがいい場面もあります。</li>
-  <li>上に出る通知には、関係のない物もまざっています。相手の話とつながる物だけ気にしましょう。</li>
-  <li>外した時は「解説を見る」を押すと、その時間が正解になる理由が読めます。</li>
+</section>
+<section>
+<h3>画面の見方</h3>
+<ul class="it">
+<li><span class="pic"><img src="howto/timer.webp" alt="既読からの時間" width="320" height="320" loading="lazy" decoding="async"></span><div><b>既読からの時間</b><p>既読がついてから何分たったか、です。1時間をこえると赤い字になります。</p></div></li>
+<li><span class="pic"><img src="howto/clock.webp" alt="今の時刻" width="320" height="320" loading="lazy" decoding="async"></span><div><b>今の時刻</b><p>左上の時計です。夜なのか、朝になったのかが分かります。</p></div></li>
+<li><span class="pic"><img src="howto/draft.webp" alt="入力ずみの返事" width="320" height="320" loading="lazy" decoding="async"></span><div><b>入力ずみの返事<span class="tag etc">ヒント</span></b><p>自分が送る文です。書きかえはできません。</p></div></li>
+<li><span class="pic"><img src="howto/status.webp" alt="名前の下のひとこと" width="320" height="320" loading="lazy" decoding="async"></span><div><b>名前の下のひとこと<span class="tag etc">ヒント</span></b><p>相手の今のようすが書いてあることがあります。</p></div></li>
+<li><span class="pic"><img src="howto/banner.webp" alt="上に出る通知" width="320" height="320" loading="lazy" decoding="async"></span><div><b>上に出る通知<span class="tag etc">時々</span></b><p>手がかりになる物と、関係のない物がまざっています。</p></div></li>
+<li><span class="pic"><img src="howto/call.webp" alt="電話のボタン" width="320" height="320" loading="lazy" decoding="async"></span><div><b>電話のボタン<span class="tag etc">時々</span></b><p>電話の場面では、「送信」のかわりに出ます。いい時間に押すのは同じです。</p></div></li>
 </ul>
-<p class="more"><a href="https://gunhana.com/games/kidoku.html" target="_blank" rel="noopener">このゲームのくわしい紹介を読む</a></p>
-<button type="button" class="ok">とじる</button>
+</section>
+<section>
+<h3>コツ</h3>
+<ul class="tp">
+<li class="has"><span class="pic"><img src="howto/t1.webp" alt="届いた時刻を先に見る" width="320" height="320" loading="lazy" decoding="async"></span><div><b>届いた時刻を先に見る</b><p>夜おそくなのか、仕事中なのか。同じ文でも、ちょうどいい間は変わります。</p></div></li>
+<li class="has"><span class="pic"><img src="howto/t3.webp" alt="長く待つなら、早めに構える" width="320" height="320" loading="lazy" decoding="async"></span><div><b>長く待つなら、早めに構える</b><p>時計はだんだん速くなります。最初の1時間は約9秒ですが、残りの23時間は約14秒ですぎます。</p></div></li>
+<li class="has"><span class="pic"><img src="howto/t2.webp" alt="続きが届くか、少し待ってみる" width="320" height="320" loading="lazy" decoding="async"></span><div><b>続きが届くか、少し待ってみる</b><p>待っている間に、写真や次の発言が届くことがあります。全部見てから返したほうがいい場面もあります。</p></div></li>
+<li class="no"><div><b>返事の文が、自然に聞こえる時間を考える</b><p>返事の文は変えられません。その文を今送ったら変ではないか、と考えると時間をしぼれます。</p></div></li>
+<li class="no"><div><b>24時間たつと、既読スルーになる</b><p>押さないままでも、相手の反応が見られます。スマホの電池が切れた時も同じです。</p></div></li>
+</ul>
+</section>
+<p class="gh-more"><a href="https://gunhana.com/games/kidoku.html" target="_blank" rel="noopener">このゲームのくわしい紹介を読む</a></p>
+<button type="button" class="ok">とじて遊ぶ</button>
 </div>
 </dialog>
 <script>
@@ -441,7 +517,7 @@ a.gh-howto-open{cursor:pointer;white-space:nowrap;}
   function close() { if (d.close) d.close(); else d.removeAttribute('open'); }
   ['pointerdown', 'pointermove', 'pointerup', 'mousedown', 'mousemove', 'mouseup', 'touchstart', 'touchmove', 'touchend', 'wheel', 'keydown', 'keyup', 'click'].forEach(function (t) {
     addEventListener(t, function (e) {
-      var btn = near(e, '.gh-howto-open');
+      var btn = near(e, '.gh-howto-open'), go;
       if (!d.open && (!btn || /move|wheel/.test(t))) return;
       e.stopImmediatePropagation();
       if (!d.open) {
@@ -449,7 +525,8 @@ a.gh-howto-open{cursor:pointer;white-space:nowrap;}
       } else if (t === 'click') {
         if (btn) e.preventDefault();
         else if (e.target === d) { var r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) close(); }
-        else if (near(e, '#gh-howto button')) close();
+        else if ((go = near(e, '#gh-howto .nv button'))) d.querySelectorAll('section')[+go.value].scrollIntoView({ block: 'start' });
+        else if (near(e, '#gh-howto .x,#gh-howto .ok')) close();
       }
     }, { capture: true, passive: false });
   });
