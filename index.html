@@ -953,15 +953,24 @@ function startRound() {
   }, 1100);
 }
 
+// ほかの画面を見ている間は、時計も曲も止める
+let away = 0, awayAt = 0;
+const clockMs = () => (awayAt || performance.now()) - away;
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) awayAt = awayAt || performance.now();
+  else if (awayAt) { away += performance.now() - awayAt; awayAt = 0; }
+  if (audio) (document.hidden ? audio.suspend() : audio.resume()).catch(() => {});
+});
+
 function beginTimer() {
   state = "running";
   $("replyBtn").disabled = false;
   $("timerLabel").textContent = "既読をつけてから";
-  startAt = performance.now();
+  startAt = clockMs();
   pendingOthers = [...(SCENES[round].others || [])];
   if (SCENES[round].song) playSong();
   const tick = () => {
-    const sec = (performance.now() - startAt) / 1000;
+    const sec = (clockMs() - startAt) / 1000;
     const min = sceneMinutes(SCENES[round], sec);
     if (SCENES[round].song) showSongProgress(sec);
     // 画面の更新が飛んでも、途中の発言は必ず出してから判定する
@@ -1055,7 +1064,7 @@ function flushBanners(min) {
 
 function stopTimer() {
   cancelAnimationFrame(timerId);
-  return sceneMinutes(SCENES[round], (performance.now() - startAt) / 1000);
+  return sceneMinutes(SCENES[round], (clockMs() - startAt) / 1000);
 }
 
 /* ---- 曲（このゲーム用に作ったオリジナルの短いメロディ。約15秒） ---- */
