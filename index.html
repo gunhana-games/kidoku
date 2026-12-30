@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<script src="lang/lang.js?v=6378b4a"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>既読から何分？</title>
 <!-- 検索やSNSで表示される説明・カード画像 -->
@@ -376,6 +377,14 @@
   /* 紙吹雪 */
   .confetti { position: absolute; top: -10px; width: 8px; height: 14px; z-index: 30; pointer-events: none; animation: fall linear forwards; }
   @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+  /* ===== ほかの言語（lang/）：日本語の文の下に、小さく訳をそえる ===== */
+  .tl { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.4; font-weight: 400; opacity: .74; }
+  html:not([lang=ja]) [lang=ja] { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif; }
+  html[lang=en] :is(body, button, #gh-howto, #gh-howto button) { font-family: system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; }
+  html[lang=zh-Hans] :is(body, button, #gh-howto, #gh-howto button) { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; }
+  html[lang=ko] :is(body, button, #gh-howto, #gh-howto button) { font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; }
+  html:lang(ko) body { word-break: keep-all; }
+  html[lang=en] .logo-bubble::after { content: "Read"; } html[lang=zh-Hans] .logo-bubble::after { content: "已读"; } html[lang=ko] .logo-bubble::after { content: "읽음"; }
 </style>
 </head>
 <body>
@@ -551,7 +560,7 @@ a.gh-howto-open{cursor:pointer;white-space:nowrap;}
       <div class="skins" id="skins"></div>
       <p class="mem-note" id="memNote" aria-live="polite"></p>
     </div>
-    <div class="links"><a class="more-games gh-howto-open" href="#gh-howto">遊び方とコツ</a><a class="more-games" href="https://gunhana.com/">ほかのゲームも遊ぶ</a></div>
+    <div class="links"><a class="more-games gh-howto-open" href="#gh-howto">遊び方とコツ</a><a class="more-games" href="https://gunhana.com/">ほかのゲームも遊ぶ</a><div data-gh-lang></div></div>
     <div data-gh-member></div>
   </section>
 
@@ -847,6 +856,12 @@ function durationText(m) {
 }
 function durationPlain(m) { return m < 1 ? "すぐ" : durationText(m).replace(/<\/?small>/g, "") + "後"; }
 
+// 日本語のやりとりは、そのまま見せる。ほかの言語の時は、下に小さく訳をそえる
+function withTr(t) {
+  const tr = T(t);
+  return tr === t ? t : `<div><span data-no-lang lang="ja">${t.replace(/\n/g, "<br>")}</span><span class="tl" data-no-lang>${tr.replace(/\n/g, "<br>")}</span></div>`;
+}
+
 function addRow(kind, html, meta = "", name = "") {
   const row = document.createElement("div");
   row.className = `row ${kind}`;
@@ -918,7 +933,7 @@ function startRound() {
   $("timer").innerHTML = "&nbsp;";
   $("timer").classList.remove("hot");
   $("timerLabel").textContent = "メッセージが届きました";
-  $("draft").textContent = s.reply;
+  if (ghLang.id === "ja") $("draft").textContent = s.reply; else $("draft").innerHTML = withTr(s.reply);
   // 電話の場面：送信ボタンの代わりに「電話をかける」「通話に参加」ボタンになる
   $("draft").style.display = s.call ? "none" : "";
   $("replyBtn").textContent = s.call ? `📞 ${s.call}` : "送信";
@@ -935,16 +950,16 @@ function startRound() {
   // ラウンド開始の幕（短く）
   $("cRound").textContent = s.isNew ? "NEW ★ 今日の新作" : s.mem ? "★ メンバー限定" : `ROUND ${round + 1}`;
   $("cRound").classList.toggle("new", !!(s.isNew || s.mem));
-  $("cWho").textContent = `${s.icon} ${s.who}`;
+  $("cWho").textContent = `${s.icon} ${T(s.who)}`;
   $("cWhen").textContent = `${clockText(s, 0)} ごろ`;
   $("curtain").style.display = "flex";
   setTimeout(() => {
     $("curtain").style.display = "none";
     // それまでのやりとり（history）があれば先に並べる
     (s.history || []).forEach(h => h.from === "mine"
-      ? addRow("mine", h.text, `既読<br>${h.time || clockText(s, 0)}`)
-      : addRow("their", h.text, h.time || clockText(s, 0), s.sender));
-    msgRow = addRow("their", s.message, clockText(s, 0), s.sender);
+      ? addRow("mine", withTr(h.text), `既読<br>${h.time || clockText(s, 0)}`)
+      : addRow("their", withTr(h.text), h.time || clockText(s, 0), s.sender));
+    msgRow = addRow("their", withTr(s.message), clockText(s, 0), s.sender);
     if (s.song) addRow("their",
       `<div class="music"><b>🎵 おすすめの1曲</b><div class="music-bar"><i id="musicBar"></i></div><span id="musicTime">0:00 / 3:30</span></div>`,
       clockText(s, 0), s.sender);
@@ -1016,10 +1031,10 @@ function flushOthers(min) {
     if (typingRow) { typingRow.remove(); typingRow = null; } // 発言が届いたら「入力中…」は消える
     const bg = o.bg || "linear-gradient(135deg,#ffd6a5,#ff9fb2)";
     const body = o.photoText
-      ? `<div class="photo photo-text${o.board ? " board" : ""}" style="background:${bg}">${o.photoText.replace(/\n/g, "<br>")}</div>`
+      ? `<div class="photo photo-text${o.board ? " board" : ""}" style="background:${bg}">${withTr(o.photoText).replace(/\n/g, "<br>")}</div>`
       : o.photo ? `<div class="photo" style="background:${bg}">${o.photo}</div>`
       : o.stamp ? `<div class="stamp">${o.stamp}</div>`
-      : o.text;
+      : withTr(o.text);
     addRow("their", body, clockText(s, o.at), o.name);
     beep([1200], 0.05, "sine", 0.06);
   }
@@ -1133,7 +1148,7 @@ function finish(replied, forcedMin, reason) {
     // グループでは「既読 7」のように人数が出る（メンバー数−自分）
     const members = Number((s.who.match(/\((\d+)\)/) || [])[1] || 0);
     const read = members > 1 ? `既読 ${members - 1}` : "既読";
-    addRow("mine", s.reply, `${read}<br>${clockText(s, min)}`);
+    addRow("mine", withTr(s.reply), `${read}<br>${clockText(s, min)}`);
     sndSend();
   } else {
     outcome = s.skip;
@@ -1147,8 +1162,8 @@ function finish(replied, forcedMin, reason) {
   const typing = isNarration ? null : addRow("their", '<span class="typing"><span></span><span></span><span></span></span>');
   setTimeout(() => {
     if (typing) typing.remove();
-    if (isNarration) addRow("note", outcome.react.replace(/^（|）$/g, ""));
-    else addRow("their", outcome.react, clockText(s, min + 1), s.sender);
+    if (isNarration) addRow("note", T(outcome.react).replace(/^[（(]|[）)]$/g, ""));
+    else addRow("their", withTr(outcome.react), clockText(s, min + 1), s.sender);
     showJudge(outcome, min, replied);
   }, isNarration ? 400 : 850);
 }
@@ -1220,7 +1235,7 @@ function showResult(res) {
   const square = sc => sc >= 90 ? "🟩" : sc >= 50 ? "🟨" : "🟥";
   const squares = res.map(r => r.icon + square(r.score)).join(" ");
   const head = mode === "daily" ? `【既読から何分？】${todayLabel()} の5問` : mode === "partner" ? "【既読から何分？】アプリで知り合った人 編" : "【既読から何分？】";
-  shareText = `${head}\n返信偏差値 ${hensachi}「${t.title}」\n\n${squares}\n\n#既読から何分`;
+  shareText = T(`${head}\n返信偏差値 ${hensachi}「${t.title}」\n\n${squares}\n\n#既読から何分`);
 
   // 結果のトーク一覧を画像にする
   lastResult = { res, info: { hensachi, title: t.title, modeLabel } };
@@ -1240,7 +1255,8 @@ function paintResult() {
 /* 結果画像：スマホのトーク一覧のような1枚の絵（1080×1350）
    相手ごとに「最後に来た反応」を並べる。何分で返すのが正解かは書かない */
 const AVATAR_COLORS = ["#ff8fab", "#5c7cfa", "#868e96", "#20c997", "#fab005", "#f783ac", "#845ef7", "#15aabf", "#f2743a"];
-const IMG_FONT = '"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",sans-serif';
+const IMG_FONT = { en: 'system-ui,"Segoe UI",Roboto,sans-serif', zh: '"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif', ko: '"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif' }[ghLang.id]
+  || '"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",sans-serif';
 function drawResultImage(res, info) {
   const W = 1080, H = 1350;
   const c = document.createElement("canvas");
@@ -1250,6 +1266,11 @@ function drawResultImage(res, info) {
   const round = (x, y, w, h, r, fill) => { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = fill; g.fill(); };
   // 文字を幅に合わせて折り返す（最大 lines 行、はみ出したら「…」）
   const wrap = (text, maxW, lines) => {
+    if (ghLang.id !== "ja") { // ほかの言語は、言葉の切れ目で折り返す
+      const rows = ghLang.wrap(g, text, maxW);
+      if (rows.length > lines) { rows.length = lines; rows[lines - 1] = rows[lines - 1].slice(0, -1) + "…"; }
+      return rows;
+    }
     const out = []; let cur = "";
     for (const ch of text) {
       if (g.measureText(cur + ch).width > maxW) { out.push(cur); cur = ch; } else cur += ch;
@@ -1294,7 +1315,7 @@ function drawResultImage(res, info) {
     const color = AVATAR_COLORS[(r.personIndex ?? i) % AVATAR_COLORS.length];
     g.beginPath(); g.arc(120, y + rowH / 2, 54, 0, Math.PI * 2); g.fillStyle = color; g.fill();
     g.fillStyle = "#ffffff"; g.font = font(800, 46); g.textAlign = "center"; g.textBaseline = "middle";
-    g.fillText(r.who.replace(/\(.*\)/, "")[0], 120, y + rowH / 2 + 2);
+    g.fillText(T(r.who).replace(/\(.*\)/, "").replace(/^(The|My) /, "")[0].toUpperCase(), 120, y + rowH / 2 + 2);
     g.textBaseline = "alphabetic"; g.textAlign = "left";
     g.fillStyle = "#1d1d1f"; g.font = font(800, 38);
     g.fillText(r.who, 200, y + 62);
