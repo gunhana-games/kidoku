@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<script src="lang/lang.js?v=6378b4a"></script>
+<script src="lang/lang.js?v=d0862ce"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>既読から何分？</title>
 <!-- 検索やSNSで表示される説明・カード画像 -->
@@ -546,6 +546,7 @@ a.gh-howto-open{cursor:pointer;white-space:nowrap;}
 
   <!-- タイトル -->
   <section id="title">
+    <div data-gh-member data-gh-top></div>
     <div class="logo-bubble">今度ごはん行かない？</div>
     <h1>既読から<br><span>何分？</span></h1>
     <p class="lead">メッセージを開いたら、もう「既読」。<br>相手によって、返信のちょうどいい時間はちがう。<br>早すぎても、遅すぎてもダメ。</p>
@@ -561,7 +562,6 @@ a.gh-howto-open{cursor:pointer;white-space:nowrap;}
       <p class="mem-note" id="memNote" aria-live="polite"></p>
     </div>
     <div class="links"><a class="more-games gh-howto-open" href="#gh-howto">遊び方とコツ</a><a class="more-games" href="https://gunhana.com/">ほかのゲームも遊ぶ</a><div data-gh-lang></div></div>
-    <div data-gh-member></div>
   </section>
 
   <!-- ゲーム -->
@@ -1439,7 +1439,7 @@ function partnerBest() { try { return Number(localStorage.getItem(PARTNER_KEY)) 
 function lockedNote(need) {
   $("memNote").innerHTML = need >= 2 && lvl() === 1
     ? "ごはんプランのおまけです。"
-    : "月額メンバー限定です。<br>下の「★ 月額メンバーの方はこちら」から。";
+    : "月額メンバー限定です。<br>上の「★ 月額メンバーの方はこちら」から。";
   const door = document.querySelector("[data-gh-member]");
   if (door && door.scrollIntoView) door.scrollIntoView({ block: "nearest" });
 }
