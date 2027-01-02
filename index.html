@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<script src="lang/lang.js?v=d0862ce"></script>
+<script src="lang/lang.js?v=d9adb36"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>既読から何分？</title>
 <!-- 検索やSNSで表示される説明・カード画像 -->
@@ -1439,7 +1439,7 @@ function partnerBest() { try { return Number(localStorage.getItem(PARTNER_KEY)) 
 function lockedNote(need) {
   $("memNote").innerHTML = need >= 2 && lvl() === 1
     ? "ごはんプランのおまけです。"
-    : "月額メンバー限定です。<br>上の「★ 月額メンバーの方はこちら」から。";
+    : "月額メンバー限定です。<br>上の「メンバーの方」から。";
   const door = document.querySelector("[data-gh-member]");
   if (door && door.scrollIntoView) door.scrollIntoView({ block: "nearest" });
 }
